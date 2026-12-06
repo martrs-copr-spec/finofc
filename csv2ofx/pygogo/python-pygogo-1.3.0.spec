@@ -67,8 +67,11 @@ mv %{buildroot}%{_bindir}/gogo %{buildroot}%{_bindir}/pygogo
 
 %check
 # use what your upstream is using
+%if %{?fedora} >= 43
+%pytest
+%else
 %{__python3} -m nose
-
+%endif
 
 %files -n  python%{python3_pkgversion}-%{srcname}
 %license LICENSE
