@@ -24,10 +24,10 @@ BuildRequires:  python%{python3_pkgversion}-wheel
 BuildRequires:  python%{python3_pkgversion}-pytest
 BuildRequires:  python%{python3_pkgversion}-flake8
 BuildRequires:  python%{python3_pkgversion}-pylint
-%if 0%{?fedora} < 43
-BuildRequires:  python%{python3_pkgversion}-nose
-%elif 0%{?fedora} < 45
+%if 0%{?fedora} >= 43
 BuildRequires:  python%{python3_pkgversion}-pynose
+%else
+BuildRequires:  python%{python3_pkgversion}-nose
 %endif
 BuildRequires:  python%{python3_pkgversion}-coverage
 BuildRequires:  python%{python3_pkgversion}-tox
