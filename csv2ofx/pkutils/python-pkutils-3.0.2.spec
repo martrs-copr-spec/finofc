@@ -24,10 +24,10 @@ BuildRequires:  python%{python3_pkgversion}-wheel
 BuildRequires:  python%{python3_pkgversion}-pytest
 BuildRequires:  python%{python3_pkgversion}-flake8
 BuildRequires:  python%{python3_pkgversion}-pylint
-%if 0%{?fedora} >= 43
-BuildRequires:  python%{python3_pkgversion}-pynose
-%else
+%if 0%{?fedora} < 43
 BuildRequires:  python%{python3_pkgversion}-nose
+%elif 0%{?fedora} < 45
+BuildRequires:  python%{python3_pkgversion}-pynose
 %endif
 BuildRequires:  python%{python3_pkgversion}-coverage
 BuildRequires:  python%{python3_pkgversion}-tox
@@ -72,7 +72,11 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %check
+%if 0%{?fedora} >= 45
+%pytest --doctest-modules pkutils.py tests/
+%else
 %{__python3} -m nose
+%endif
 
 
 %files -n  python%{python3_pkgversion}-%{srcname}
